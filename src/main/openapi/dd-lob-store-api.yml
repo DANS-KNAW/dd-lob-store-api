@@ -216,6 +216,10 @@ paths:
                   $ref: '#/components/schemas/EraseJob'
         '400':
           description: The request is not valid (no body, no files, no reason, or an unknown Data Station). The message says which.
+        '422':
+          description: >-
+            A required property of the body (datastation, sha1Sums or reason) is missing. This is checked before all other checks, also before
+            the check that erasing is enabled.
         '403':
           description: Erasing is disabled in the configuration of the service.
         '404':
@@ -283,6 +287,10 @@ paths:
                   $ref: '#/components/schemas/ErasePlanItem'
         '400':
           description: The request is not valid (no body, no files, no reason, or an unknown Data Station). The message says which.
+        '422':
+          description: >-
+            A required property of the body (datastation, sha1Sums or reason) is missing. This is checked before all other checks, also before
+            the check that erasing is enabled.
         '404':
           description: Some files are not in the LOB store of the Data Station and are not being transferred to it. The response body says which.
           content:
