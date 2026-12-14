@@ -250,9 +250,13 @@ paths:
         - name: status
           in: query
           required: false
-          description: Only the jobs with this status
+          description: Only the jobs with one of these statuses. Repeat the parameter for more than one status, e.g. `?status=RECALLING&status=FAILED`.
+          style: form
+          explode: true
           schema:
-            $ref: '#/components/schemas/EraseJobStatus'
+            type: array
+            items:
+              $ref: '#/components/schemas/EraseJobStatus'
       responses:
         '200':
           description: The erase jobs, newest first
