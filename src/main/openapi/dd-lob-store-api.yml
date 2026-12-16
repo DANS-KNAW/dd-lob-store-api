@@ -624,7 +624,7 @@ components:
           type: array
           items:
             type: string
-          description: The SHA-1 hashes that have already been erased, or are being erased
+          description: The SHA-1 hashes that have already been erased (and not stored again). A file that is being erased is reported through busyBuckets
         busyBuckets:
           type: array
           items:
